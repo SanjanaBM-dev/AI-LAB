@@ -1,0 +1,42 @@
+def resolution(kb, query):
+
+    kb.append(["NOT " + query])
+
+    while True:
+        new = []
+
+        for i in range(len(kb)):
+            for j in range(i + 1, len(kb)):
+
+                c1 = kb[i]
+                c2 = kb[j]
+
+                for a in c1:
+                    for b in c2:
+
+                        if a == "NOT " + b or b == "NOT " + a:
+
+                            result = [x for x in c1 if x != a]
+                            result += [x for x in c2 if x != b]
+
+                            if len(result) == 0:
+                                return True
+
+                            if result not in new:
+                                new.append(result)
+
+        if not new:
+            return False
+
+        kb.extend(new)
+
+
+kb = [
+    ["NOT Human(x)", "Mortal(x)"],
+    ["Human(Socrates)"]
+]
+
+if resolution(kb, "Mortal(Socrates)"):
+    print("Query Proved")
+else:
+    print("Query Cannot Be Proved")
