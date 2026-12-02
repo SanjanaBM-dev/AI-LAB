@@ -1,0 +1,32 @@
+def unify(x, y, subs):
+
+    if x == y:
+        return subs
+
+    if x.islower():
+        subs[x] = y
+        return subs
+
+    if y.islower():
+        subs[y] = x
+        return subs
+
+    if x.startswith("f(") and y.startswith("f("):
+        x = x[2:-1]
+        y = y[2:-1]
+
+        return unify(x, y, subs)
+
+    return None
+
+
+x = input("Enter first expression: ")
+y = input("Enter second expression: ")
+
+result = unify(x, y, {})
+
+if result is not None:
+    print("Unification Successful")
+    print("Substitution:", result)
+else:
+    print("Unification Failed")
